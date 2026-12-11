@@ -1,51 +1,131 @@
 {
   "workData": [
     {
+      "title": "Corporate Website & Admin Platform",
+      "client": "QDegrees",
+      "slug": "qdegrees",
+      "category": "Client Websites",
+      "tech": "Corporate Site, CMS, Blogs, Careers, Lead Management",
+      "description": "Corporate website for a CX & quality consulting firm, with an admin panel to manage blogs, career listings, and incoming leads.",
+      "liveUrl": "https://qdegrees.com",
+      "featured": true
+    },
+    {
       "title": "Business Website with Admin Dashboard",
       "client": "AmerQuick Plus (UAE)",
       "slug": "amerquickplus",
+      "category": "Client Websites",
       "tech": "Website, Admin Panel, Lead Management",
-      "description": "Developed a business website with backend tools for managing leads, content, and service inquiries.",
+      "description": "Business website with backend tools for managing leads, content, and service inquiries.",
       "liveUrl": "https://amerquickplus.ae/"
     },
     {
       "title": "E-commerce Store",
       "client": "Aurasya",
       "slug": "aurasya-shop",
+      "category": "Client Websites",
       "tech": "E-commerce, Payments, Admin Panel",
-      "description": "Developed a complete e-commerce platform with product management, orders, and secure online payments.",
+      "description": "Complete e-commerce store with product management, orders, and secure online payments.",
       "liveUrl": "https://aurasya.shop"
     },
     {
-      "title": "Corporate Website & Admin Platform",
-      "client": "QDegrees",
-      "slug": "qdegrees",
-      "tech": "CMS, Blogs, Admin Panels",
-      "description": "Built and maintained a corporate website with admin control for blogs, career listings, and lead management.",
-      "liveUrl": "https://qdegrees.com"
+      "title": "Physiotherapy Clinic Website",
+      "client": "Dr. Sandeep Physio",
+      "slug": "drsandeepphysio",
+      "category": "Client Websites",
+      "tech": "Clinic Website, Appointments, SEO",
+      "description": "Website for a physiotherapy practice presenting treatments and the doctor's profile, built to turn local search visitors into appointments.",
+      "liveUrl": "https://drsandeepphysio.com/"
     },
     {
-      "title": "Travel & Content Platform",
-      "client": "YatraQuest",
-      "slug": "yatraquest",
-      "tech": "Content Management, SEO",
-      "description": "Created a content-driven travel website with admin-managed blogs, categories, and SEO-friendly pages.",
-      "liveUrl": "https://yatraquest.com"
+      "title": "Legal Information Platform",
+      "client": "NyayVidhan",
+      "slug": "nyayvidhan",
+      "category": "Client Websites",
+      "tech": "Content Platform, CMS, SEO",
+      "description": "Legal content platform with admin-managed articles and categories, structured so readers find the right law quickly.",
+      "liveUrl": "https://nyayvidhan.in/"
     },
     {
-      "title": "Enterprise Survey & CXM Platform",
+      "title": "Software Studio Website",
+      "client": "CodeQuackers",
+      "slug": "codequackers",
+      "category": "Products",
+      "tech": "Company Website, Product Showcase",
+      "description": "Home of the CodeQuackers product suite: one place that presents all the SaaS products below.",
+      "liveUrl": "https://codequackers.in/"
+    },
+    {
+      "title": "2-Minute Brand Website Creator",
+      "client": "BizzQ",
+      "slug": "bizzq",
+      "category": "Products",
+      "tech": "SaaS, Website Builder, Templates",
+      "description": "Lets a business launch a polished brand website in about two minutes: pick a template, add details, go live.",
+      "liveUrl": "https://bizzq.codequackers.in/",
+      "featured": true
+    },
+    {
+      "title": "Gym Management App",
+      "client": "PowerTrack",
+      "slug": "powertrack",
+      "category": "Products",
+      "tech": "SaaS, Memberships, Attendance, Payments",
+      "description": "Runs a gym day to day: members, plans, renewals, attendance, and fee collection in one dashboard.",
+      "liveUrl": "https://powertrack.codequackers.in/"
+    },
+    {
+      "title": "Water Dispenser Rental Tool",
+      "client": "AquaTrack",
+      "slug": "aquatrack",
+      "category": "Products",
+      "tech": "SaaS, Rentals, Billing, Deliveries",
+      "description": "Tracks dispenser rentals, customer deliveries, deposits, and monthly billing for water suppliers.",
+      "liveUrl": "https://aquatrack.codequackers.in/"
+    },
+    {
+      "title": "Gold & Silver Bullion App",
+      "client": "BullionHub",
+      "slug": "bullionhub",
+      "category": "Products",
+      "tech": "B2B, Live Rates, Orders",
+      "description": "B2B app built only for bullion dealers and jewellers to share rates and manage gold and silver orders.",
+      "liveUrl": "https://bullionhub.codequackers.in/"
+    },
+    {
+      "title": "Multi-tenant CRM & Email Marketing",
+      "client": "Confidential SaaS Client",
+      "slug": "podup-crm",
+      "category": "Enterprise",
+      "tech": "Laravel, Redis, OAuth 2.0, AI APIs",
+      "description": "Complete CRM plus a multi-tenant email marketing system across 30+ tenant databases, with Gmail/Outlook sync, inbound email threading, workflow automation and AI content moderation.",
+      "confidential": true
+    },
+    {
+      "title": "Survey CXM Platform",
       "client": "NPCI, Federal Bank, IDFC, BlueDart",
       "slug": "survey-cxm",
-      "tech": "Multi-tenant systems, Dashboards, APIs",
-      "description": "Built and maintained a large-scale survey and customer experience platform used by multiple enterprise clients, focusing on performance, scalability, and reliable data collection.",
+      "category": "Enterprise",
+      "tech": "Multi-tenant, Redis, Twilio, WhatsApp API",
+      "description": "Lead developer on an enterprise CX SaaS: 10+ deployments at 99.9% uptime, 40–50% faster APIs and 25% higher survey response rates.",
+      "confidential": true
+    },
+    {
+      "title": "Octane Telescope (Observability)",
+      "client": "Internal Tooling",
+      "slug": "octane-telescope",
+      "category": "Enterprise",
+      "tech": "Node.js, Golang, Docker, Grafana",
+      "description": "Real-time application monitoring tool that cut mean time to repair by 30% through automated log aggregation and bottleneck detection.",
       "confidential": true
     },
     {
       "title": "Lead & CRM Management System",
       "client": "Healthcare & Fertility Clinics",
       "slug": "lead-management",
+      "category": "Enterprise",
       "tech": "Automation, Workflows, Integrations",
-      "description": "Developed an internal lead and CRM system to manage inquiries, automate follow-ups, and streamline daily operations for healthcare teams.",
+      "description": "Internal lead and CRM system that automates follow-ups and streamlines daily operations for healthcare teams.",
       "confidential": true
     }
   ]

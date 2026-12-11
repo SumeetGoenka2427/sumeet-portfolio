@@ -1,7 +1,53 @@
-"use client";
+﻿"use client";
 
 import { getDataPath } from "@/utils/image";
 import { useEffect, useState } from "react";
+
+const SKILL_GROUPS: { label: string; items: string[]; primary?: string[] }[] = [
+  { label: "Backend", items: ["PHP", "Laravel", "Node.js", "Express.js", "REST APIs"], primary: ["PHP", "Laravel"] },
+  { label: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "JavaScript", "Responsive UI"] },
+  { label: "AI Integration", items: ["Chatbots", "OpenAI / Claude APIs", "AI content tools", "Workflow automation"] },
+  { label: "Databases", items: ["MySQL", "PostgreSQL", "MongoDB", "Query optimization"] },
+  { label: "Cloud & DevOps", items: ["AWS", "Docker", "Git / GitHub", "Vercel", "Linux servers"] },
+  { label: "Integrations", items: ["Payment gateways", "SMS", "Email", "WhatsApp"] },
+];
+
+const SkillsPanel = () => (
+  <div>
+    <p className="text-sm uppercase tracking-wide text-black/50 mb-5">Tech Stack</p>
+    <div className="space-y-6">
+      {SKILL_GROUPS.map((group) => (
+        <div key={group.label}>
+          <p className="text-sm font-medium text-black mb-2 flex items-center gap-2">
+            {group.label}
+            {group.label === "AI Integration" && (
+              <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white">
+                New
+              </span>
+            )}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <span
+                key={item}
+                className={`text-sm px-3 py-1.5 rounded-full border ${
+                  group.primary?.includes(item)
+                    ? "bg-black text-white border-black"
+                    : "border-black/10 text-black/70"
+                }`}
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <p className="mt-6 text-sm text-black/50">
+      Core strength in PHP &amp; Laravel. Comfortable working independently or alongside existing teams.
+    </p>
+  </div>
+);
 
 const EducationSkills = () => {
   const [educationData, setEducationData] = useState<any>(null);
@@ -58,92 +104,7 @@ const EducationSkills = () => {
               </div>
             </div>
 
-            {/* Skills */}
-            <div>
-              <p className="text-sm uppercase tracking-wide text-black/50 mb-5">
-                Core Skills
-              </p>
-
-              <div className="space-y-5">
-
-                <div className="flex items-start gap-4">
-                  <span className="text-sm font-medium text-black min-w-[120px]">
-                    Frontend
-                  </span>
-                  <p className="text-sm text-black/70">
-                    React, Next.js, HTML, CSS, Responsive UI
-                  </p>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <span className="text-sm font-medium text-black min-w-[120px]">
-                    Backend
-                  </span>
-                  <p className="text-sm text-black/70">
-                    Laravel, PHP, Node.js, Golang
-                  </p>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <span className="text-sm font-medium text-black min-w-[120px]">
-                    APIs
-                  </span>
-                  <p className="text-sm text-black/70">
-                    REST APIs, AJAX, FastAPI
-                  </p>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <span className="text-sm font-medium text-black min-w-[120px]">
-                    Databases
-                  </span>
-                  <p className="text-sm text-black/70">
-                    MySQL, PostgreSQL, Query optimization
-                  </p>
-                </div>
-                <div className="flex items-start gap-4">
-                  <span className="text-sm font-medium text-black min-w-[120px]">
-                    Cloud
-                  </span>
-                  <p className="text-sm text-black/70">
-                    AWS (EC2), Lambda functions
-                  </p>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <span className="text-sm font-medium text-black min-w-[120px]">
-                    DevOps
-                  </span>
-                  <p className="text-sm text-black/70">
-                    Docker, Git, GitHub, CI/CD basics
-                  </p>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <span className="text-sm font-medium text-black min-w-[120px]">
-                    Deployment
-                  </span>
-                  <p className="text-sm text-black/70">
-                    Vercel, Linux servers, environment setup
-                  </p>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <span className="text-sm font-medium text-black min-w-[120px]">
-                    Third-Party
-                  </span>
-                  <p className="text-sm text-black/70">
-                    SMS, Email, Payment gateways
-                  </p>
-                </div>
-
-              </div>
-
-              {/* Freelance reassurance */}
-              <p className="mt-6 text-sm text-black/50">
-                Comfortable working independently or alongside existing teams.
-              </p>
-            </div>
+            <SkillsPanel />
 
           </div>
         </div>
