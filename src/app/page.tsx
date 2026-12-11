@@ -1,25 +1,25 @@
-import AboutMe from "./components/home/about-me"
-import Contact from "./components/home/contact"
-import EducationSkills from "./components/home/education-skills"
-import ExperienceSec from "./components/home/experience-sec"
-import HeroSection from "./components/home/hero-section"
-import ContactBar from "./components/home/hero-section/contact-bar"
-import LatestWork from "./components/home/latest-work"
+import Hero from "./components/site/hero";
+import Marquee from "./components/site/marquee";
+import Work from "./components/site/work";
+import Services from "./components/site/services";
+import About from "./components/site/about";
+import Journey from "./components/site/journey";
+import Process from "./components/site/process";
+import Contact from "./components/site/contact";
 
-const page = () => {
+export default function Page() {
   return (
     <>
       <main>
-        <HeroSection />
-        <ContactBar />
-        <AboutMe />
-        <ExperienceSec />
-        <EducationSkills />
-        <LatestWork />
-        {/* <Contact /> */}
+        <Hero />
+        <Marquee />
+        <Work />
+        <Services />
+        <About />
+        <Journey />
+        <Process />
       </main>
+      <Contact />
     </>
-  )
+  );
 }
-
-export default page

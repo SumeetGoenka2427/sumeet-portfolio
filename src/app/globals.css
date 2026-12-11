@@ -1,140 +1,160 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
+@theme {
+  --color-ink: #0a0a0b;
+  --color-ink-2: #131316;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-accent: #ff5a1f;
+  --color-accent-2: #ffb547;
+  --breakpoint-xs: 425px;
+}
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-ink);
 }
 
 body {
   margin: 0;
-  padding: 0;
-  height: 100%;
+  background: var(--color-ink);
+  color: #f4f4f5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-button::before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 0%;
-  background-color: #FE4300; 
-  transition: height 0.3s ease;
-  z-index: 0;
-}
-
-button:hover::before {
-  height: 100%;
-}
-
-.wave {
-  animation-name: wave-animation;
-  animation-duration: 2.5s;
-  animation-iteration-count: infinite;
-  transform-origin: 70% 70%;
-  display: inline-block;
-}
-
-@keyframes wave-animation {
-    0% { transform: rotate( 0.0deg) }
-   10% { transform: rotate(14.0deg) }  
-   20% { transform: rotate(-8.0deg) }
-   30% { transform: rotate(14.0deg) }
-   40% { transform: rotate(-4.0deg) }
-   50% { transform: rotate(10.0deg) }
-   60% { transform: rotate( 0.0deg) } 
-  100% { transform: rotate( 0.0deg) }
-}
-
-
-
-
-
-@theme {
-  --color-primary: #FE4300;
-  --color-secondary: #868686;
-  --color-softGray: #F0F0F0;
-  --color-mistGray: #D7DCDD;
-  --color-gray: #C0D8E0;
-
-  --breakpoint-xs: 425px;
+::selection {
+  background: var(--color-accent);
+  color: #fff;
 }
 
 @layer utilities {
   .container {
-    @apply w-full max-w-[80rem] mx-auto mt-0 mb-0 py-0 sm:px-7 px-5;
+    @apply w-full max-w-[78rem] mx-auto px-5 sm:px-8;
   }
-  .label {
-    @apply text-secondary text-sm font-normal;
+  .serif {
+    font-family: var(--font-serif), Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
-  .input {
-    @apply w-full border-b border-gray focus:border-primary focus:outline-none py-2;
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-accent), var(--color-accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-}
-
-@layer base {
-  h1 {
-    @apply text-4xl md:text-5xl xl:text-7xl 2xl:text-[85px] font-semibold leading-tight;
-  }
-
-  h2 {
-    @apply text-3xl md:text-5xl lg:text-6xl xl:text-[65px] font-semibold;
-  }
-
-  h3 {
-    @apply text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-semibold;
-  }
-
-  h4 {
-    @apply text-4xl;
-  }
-
-  h5 {
-    @apply text-xl xl:text-2xl;
-  }
-
-  h6 {
-    @apply text-sm md:text-base xl:text-xl;
-  }
-
-  p {
-    @apply text-base text-secondary;
+  .glass {
+    background: rgb(19 19 22 / 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--color-line);
   }
 }
 
-@media print {
-  body {
-    background: white !important;
-    color: black !important;
-  }
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.9s ease;
+  transition-delay: var(--d, 0ms);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
 
-  header, footer, .navbar, .no-print {
-    display: none !important;
-  }
+/* Hero headline word-by-word rise */
+.rise > span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.6em);
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(var(--i) * 70ms + 150ms);
+}
+@keyframes rise {
+  to { opacity: 1; transform: none; }
+}
 
-  main {
-    padding: 0;
-    margin: 0;
-    width: 100%;
-  }
+.fade-in {
+  opacity: 0;
+  animation: rise 1s ease forwards;
+  animation-delay: var(--d, 0ms);
+}
 
-  * {
-    box-shadow: none !important;
-    background: transparent !important;
-  }
+/* Aurora background */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(100px);
+  opacity: 0.5;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, -40px) scale(1.15); }
+  100% { transform: translate(-40px, 30px) scale(0.95); }
+}
 
-  html, body {
-    height: auto;
-    overflow: visible;
-  }
+.grid-bg {
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 15%, transparent 70%);
+}
 
-  .hero-section{
-    padding-top: 35px;
-  }
+/* Marquee */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
 
-  .break-page {
-    break-before: page;
-    page-break-before: always;
-  }
+/* Rotating word */
+.rise > .rotator,
+.rotator { display: inline-grid; }
+.rotator > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(40%);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.rotator > span.on { opacity: 1; transform: none; }
+
+/* Spotlight cards */
+.spot {
+  position: relative;
+  isolation: isolate;
+}
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 90 31 / 0.15), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+  pointer-events: none;
+}
+.spot:hover::before { opacity: 1; }
+
+.pulse-dot {
+  box-shadow: 0 0 0 0 rgb(74 222 128 / 0.6);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 10px rgb(74 222 128 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal, .rise > span, .fade-in, .rotator > span.on { opacity: 1; transform: none; filter: none; }
 }
