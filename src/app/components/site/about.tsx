@@ -23,9 +23,9 @@ export default function About() {
               className="w-full h-auto"
             />
           </div>
-          <div className="absolute -bottom-5 -right-3 md:-right-8 glass rounded-2xl px-5 py-4">
+          <div className="absolute -bottom-5 right-3 md:-right-8 glass rounded-2xl px-5 py-4">
             <p className="text-xs text-white/50">Based in</p>
-            <p className="font-medium">Jaipur, Rajasthan 🇮🇳</p>
+            <p className="font-medium">Jaipur, Rajasthan</p>
           </div>
         </div>
 

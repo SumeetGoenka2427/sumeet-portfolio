@@ -48,7 +48,7 @@ export default function Journey() {
           eyebrow="Journey"
           title="From intern to"
           accent="SaaS builder."
-          text="4.5+ years shipping production software, from enterprise platforms to my own products."
+          text="4.5+ years shipping production software, from enterprise platforms to our own SaaS products."
         />
 
         <ol ref={ref} className="relative md:max-w-4xl md:mx-auto">

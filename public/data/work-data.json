@@ -25,7 +25,7 @@
       "slug": "aurasya-shop",
       "category": "Client Websites",
       "tech": "E-commerce, Payments, Admin Panel",
-      "description": "Complete e-commerce store with product management, orders, and secure online payments.",
+      "description": "Online fashion store for ethnic and western wear for men and women, with product catalogue, orders and secure payments.",
       "liveUrl": "https://aurasya.shop"
     },
     {
@@ -34,34 +34,34 @@
       "slug": "drsandeepphysio",
       "category": "Client Websites",
       "tech": "Clinic Website, Appointments, SEO",
-      "description": "Website for a physiotherapy practice presenting treatments and the doctor's profile, built to turn local search visitors into appointments.",
+      "description": "Website for a sports, ortho and neuro physiotherapy clinic in Jaipur, built to rank locally and turn visitors into appointments.",
       "liveUrl": "https://drsandeepphysio.com/"
     },
     {
-      "title": "Legal Information Platform",
+      "title": "Legal News & Judgments Portal",
       "client": "NyayVidhan",
       "slug": "nyayvidhan",
       "category": "Client Websites",
-      "tech": "Content Platform, CMS, SEO",
-      "description": "Legal content platform with admin-managed articles and categories, structured so readers find the right law quickly.",
+      "tech": "News Portal, CMS, Bilingual, SEO",
+      "description": "Indian legal news site covering Supreme Court and High Court judgments, articles and legal guides, in English and Hindi.",
       "liveUrl": "https://nyayvidhan.in/"
     },
     {
       "title": "Software Studio Website",
-      "client": "CodeQuackers",
+      "client": "CodeQuackers · Co-founder",
       "slug": "codequackers",
       "category": "Products",
       "tech": "Company Website, Product Showcase",
-      "description": "Home of the CodeQuackers product suite: one place that presents all the SaaS products below.",
+      "description": "The software studio I co-founded, building SaaS products, ERP/POS systems and custom web apps for Indian businesses.",
       "liveUrl": "https://codequackers.in/"
     },
     {
-      "title": "2-Minute Brand Website Creator",
+      "title": "Business Website Builder",
       "client": "BizzQ",
       "slug": "bizzq",
       "category": "Products",
-      "tech": "SaaS, Website Builder, Templates",
-      "description": "Lets a business launch a polished brand website in about two minutes: pick a template, add details, go live.",
+      "tech": "SaaS, Website Builder, Booking, Live Chat",
+      "description": "Launch a brand website in about two minutes, with blogs, bookings and live chat built in.",
       "liveUrl": "https://bizzq.codequackers.in/",
       "featured": true
     },
@@ -95,7 +95,7 @@
     {
       "title": "Multi-tenant CRM & Email Marketing",
       "client": "Confidential SaaS Client",
-      "slug": "podup-crm",
+      "slug": "saas-crm",
       "category": "Enterprise",
       "tech": "Laravel, Redis, OAuth 2.0, AI APIs",
       "description": "Complete CRM plus a multi-tenant email marketing system across 30+ tenant databases, with Gmail/Outlook sync, inbound email threading, workflow automation and AI content moderation.",

@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import data from "../../../../public/data/work-data.json";
 import SectionHead from "./section-head";
+import { getImgPath } from "@/utils/image";
 
 interface Project {
+  slug: string;
   client: string;
   title: string;
   description: string;
@@ -18,17 +20,25 @@ interface Project {
 const projects = data.workData as Project[];
 const CATEGORIES = ["All", "Client Websites", "Products", "Enterprise"];
 
-const shot = (url: string) => `https://image.thum.io/get/width/1200/crop/750/noanimate/${url}`;
+// Screenshots live in public/images/work/<slug>.jpg (1280x800). Missing ones fall back to a branded panel.
+const shot = (slug: string) => getImgPath(`/images/work/${slug}.jpg`);
 const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 function Preview({ p }: { p: Project }) {
   const [failed, setFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+  // The image can fail before React hydrates, so onError never fires; check once on mount.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) setFailed(true);
+  }, []);
   return (
     <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-ink-2 border border-line">
       {p.liveUrl && !failed ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={shot(p.liveUrl)}
+          ref={imgRef}
+          src={shot(p.slug)}
           alt={`${p.client} website`}
           loading="lazy"
           onError={() => setFailed(true)}
@@ -63,7 +73,7 @@ export default function Work() {
           eyebrow="Selected work"
           title="Real sites,"
           accent="live today."
-          text="Client websites, my own SaaS products and enterprise systems. Click any card to open the live site."
+          text="Client websites, SaaS products I co-build and enterprise systems. Click any card to open the live site."
         />
 
         <div className="reveal flex flex-wrap gap-2 mb-12">
